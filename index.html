@@ -1,0 +1,1215 @@
+cat > /mnt/user-data/outputs/scalecontab-lp.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScaleContab — Escale o comercial da sua contabilidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue-deep: #04142B;
+      --blue-dark: #071E3D;
+      --blue-mid: #0E3264;
+      --blue-accent: #1A5FC8;
+      --blue-bright: #3B82F6;
+      --blue-glow: #60A5FA;
+      --blue-light: #BFDBFE;
+      --teal: #0EA5E9;
+      --text-white: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-sub: #CBD5E1;
+      --border: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.04);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--blue-deep);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── STICKY URGENCY BAR ── */
+    .urgency-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: linear-gradient(90deg, #0E2052, #1A3A7A, #0E2052);
+      border-bottom: 1px solid rgba(96,165,250,0.2);
+      padding: 12px 20px;
+      text-align: center;
+    }
+    .urgency-bar p {
+      font-size: 13px;
+      color: var(--blue-light);
+      margin-bottom: 8px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .urgency-bar p span {
+      color: #FCD34D;
+      font-weight: 700;
+    }
+    .timer {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .time-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(96,165,250,0.18);
+      border-radius: 8px;
+      padding: 4px 10px;
+      min-width: 54px;
+    }
+    .time-unit strong {
+      font-size: 20px;
+      font-weight: 800;
+      color: #60A5FA;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-unit span {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .timer-sep {
+      color: #60A5FA;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* ── CONTAINER ── */
+    .wrap { width: 92%; max-width: 1160px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 100px;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% -10%, rgba(26,95,200,0.35), transparent),
+        radial-gradient(ellipse 50% 60% at -5% 80%, rgba(14,165,233,0.12), transparent);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(96,165,250,0.25);
+      color: #93C5FD;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+    .eyebrow::before { content: '●'; color: #3B82F6; font-size: 8px; }
+    h1 {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    h1 span {
+      background: linear-gradient(130deg, #60A5FA, #0EA5E9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      line-height: 1.35;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .check-list {
+      list-style: none;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+    .check-list li::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      background: linear-gradient(135deg, #1A5FC8, #0EA5E9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' d='M3 8l3.5 3.5L13 4'/%3E%3C/svg%3E");
+      background-size: 12px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1A5FC8, #0EA5E9);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 18px 36px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 0 0 rgba(59,130,246,0);
+      letter-spacing: 0.01em;
+    }
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 50px rgba(14,165,233,0.35);
+    }
+    .cta-primary svg { width: 18px; height: 18px; }
+    .cta-secondary-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* hero widget */
+    .hero-widget {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .widget-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .module-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .module-item:last-child { margin-bottom: 0; }
+    .module-item:hover {
+      border-color: rgba(96,165,250,0.25);
+      background: rgba(59,130,246,0.06);
+    }
+    .module-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #60A5FA;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+    .module-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 3px;
+    }
+    .module-item p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .widget-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .widget-footer span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .files-badge {
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: #60A5FA;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .proof-strip {
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+    }
+    .proof-strip p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .proof-items {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 16px;
+    }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+    .proof-item-dot {
+      width: 8px;
+      height: 8px;
+      background: #3B82F6;
+      border-radius: 50%;
+    }
+
+    /* ── SECTION DEFAULTS ── */
+    section { padding: 88px 0; }
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #60A5FA;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.7;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-desc { margin: 0 auto; }
+
+    /* ── PAIN SECTION ── */
+    .pain-section { background: #060F1F; }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .pain-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .pain-card.solution { border-color: rgba(59,130,246,0.2); background: rgba(26,95,200,0.06); }
+    .pain-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .pain-card.solution .pain-card-label { color: #60A5FA; }
+    .pain-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-white);
+    }
+    .pain-list { list-style: none; }
+    .pain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-muted);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-list li .icon-x {
+      color: #EF4444;
+      font-size: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .pain-list li .icon-ok {
+      color: #3B82F6;
+      font-size: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    /* ── WHAT'S INSIDE ── */
+    .inside-section { background: var(--blue-deep); }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .mod-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .mod-card:hover {
+      border-color: rgba(59,130,246,0.3);
+      transform: translateY(-2px);
+    }
+    .mod-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .mod-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .mod-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+    .mod-card .mod-sub {
+      font-size: 12px;
+      color: #60A5FA;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    /* ── NOTION PREVIEW ── */
+    .preview-section {
+      background: #060F1F;
+      padding: 88px 0;
+    }
+    .preview-box {
+      margin-top: 52px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .dot-r { width: 10px; height: 10px; background: #EF4444; border-radius: 50%; }
+    .dot-y { width: 10px; height: 10px; background: #F59E0B; border-radius: 50%; }
+    .dot-g { width: 10px; height: 10px; background: #10B981; border-radius: 50%; }
+    .preview-url {
+      margin-left: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .preview-content {
+      padding: 32px 36px;
+    }
+    .notion-sidebar {
+      display: flex;
+      gap: 28px;
+    }
+    .notion-nav {
+      width: 200px;
+      flex-shrink: 0;
+    }
+    .notion-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .notion-nav-item.active {
+      background: rgba(59,130,246,0.12);
+      color: #93C5FD;
+    }
+    .notion-nav-item span { font-size: 15px; }
+    .notion-main { flex: 1; }
+    .notion-heading {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text-white);
+    }
+    .notion-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .notion-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .notion-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .notion-card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60A5FA;
+      margin-bottom: 6px;
+    }
+    .notion-card h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .notion-card p {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .preview-benefits-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .pb-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pb-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .pb-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; color: var(--text-white); }
+    .pb-item p { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+
+    /* ── TRANSFORMATION ── */
+    .transform-section { background: var(--blue-deep); }
+    .transform-box {
+      background: linear-gradient(140deg, #071E3D, #0E2A5E);
+      border: 1px solid rgba(59,130,246,0.15);
+      border-radius: var(--radius-xl);
+      padding: 64px;
+      text-align: center;
+    }
+    .transform-box h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .transform-box p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ── PRICE ── */
+    .price-section {
+      background: #060F1F;
+      padding: 88px 0;
+    }
+    .price-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(150deg, #071E3D, #0C2D6B);
+      border: 1px solid rgba(96,165,250,0.2);
+      border-radius: var(--radius-xl);
+      padding: 56px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(14,165,233,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .price-badge {
+      display: inline-block;
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.25);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .price-card h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--text-white);
+    }
+    .price-old {
+      font-size: 18px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+    .price-main {
+      font-size: 72px;
+      font-weight: 900;
+      color: #60A5FA;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+    .price-main sup {
+      font-size: 32px;
+      font-weight: 700;
+      vertical-align: super;
+    }
+    .price-note {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+    .price-includes {
+      list-style: none;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+    .price-includes li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-sub);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .price-includes li:last-child { border-bottom: none; }
+    .price-includes li::before {
+      content: '✓';
+      color: #3B82F6;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .guarantee {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+    .guarantee svg { color: #10B981; }
+
+    /* ── FAQ ── */
+    .faq-section { background: var(--blue-deep); }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .faq-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+    }
+    .faq-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #93C5FD;
+      margin-bottom: 10px;
+    }
+    .faq-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #020812;
+      text-align: center;
+      padding: 28px 0;
+      font-size: 13px;
+      color: #475569;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 40px; }
+      .hero-sub { font-size: 18px; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .modules-grid { grid-template-columns: 1fr; }
+      .notion-sidebar { flex-direction: column; }
+      .notion-nav { width: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+      .notion-cards { grid-template-columns: 1fr; }
+      .preview-benefits-strip { grid-template-columns: 1fr 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .transform-box { padding: 40px 24px; }
+      .price-card { padding: 40px 28px; }
+      .price-main { font-size: 54px; }
+      .section-title { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <p>🔥 Oferta de lançamento: de <s>R$ 269,90</s> por apenas <span>R$ 98,00</span> — encerra em</p>
+  <div class="timer">
+    <div class="time-unit"><strong id="d">03</strong><span>dias</span></div>
+    <span class="timer-sep">:</span>
+    <div class="time-unit"><strong id="h">00</strong><span>horas</span></div>
+    <span class="timer-sep">:</span>
+    <div class="time-unit"><strong id="m">00</strong><span>min</span></div>
+    <span class="timer-sep">:</span>
+    <div class="time-unit"><strong id="s">00</strong><span>seg</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Biblioteca de implementação comercial para contabilidades</div>
+        <h1>Escale o comercial da sua <span>contabilidade</span></h1>
+        <p class="hero-sub">Sem depender só de indicações. Sem contratar consultor. Sem curso de 30 horas.</p>
+        <p class="hero-desc">
+          O ScaleContab é uma biblioteca no Notion com mais de 40 materiais prontos — playbooks, scripts, templates e processos — para você estruturar o comercial da sua contabilidade e começar a usar hoje.
+        </p>
+        <ul class="check-list">
+          <li>Materiais práticos prontos para copiar e aplicar</li>
+          <li>Scripts para ligação, WhatsApp e reunião</li>
+          <li>Playbooks de SDR, BDR e Inside Sales</li>
+          <li>Processos de gestão, metas e funil comercial</li>
+        </ul>
+        <a class="cta-primary" href="https://pay.kiwify.com.br/QfDTKFT" target="_blank">
+          Quero acessar agora
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="cta-secondary-note">Acesso imediato após a confirmação • Pagamento único</p>
+      </div>
+      <div class="hero-widget">
+        <div class="widget-label">Conteúdo incluído</div>
+        <div class="module-item">
+          <div class="module-num">MOD 01</div>
+          <div>
+            <h4>Estrutura Comercial</h4>
+            <p>ICP, MQL, funil e jornada do cliente</p>
+          </div>
+        </div>
+        <div class="module-item">
+          <div class="module-num">MOD 02</div>
+          <div>
+            <h4>Geração de Oportunidades</h4>
+            <p>SDR, BDR, cadências e prospecção ativa</p>
+          </div>
+        </div>
+        <div class="module-item">
+          <div class="module-num">MOD 03</div>
+          <div>
+            <h4>Conversão Comercial</h4>
+            <p>Inside Sales, follow-up e gestão de objeções</p>
+          </div>
+        </div>
+        <div class="module-item">
+          <div class="module-num">MOD 04</div>
+          <div>
+            <h4>Gestão e Escala</h4>
+            <p>Indicadores, metas, CRM e pipeline</p>
+          </div>
+        </div>
+        <div class="widget-footer">
+          <span>Entregue no Notion</span>
+          <div class="files-badge">+40 arquivos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <p>Por que o ScaleContab é diferente</p>
+  <div class="proof-items">
+    <div class="proof-item"><div class="proof-item-dot"></div>Não é um curso</div>
+    <div class="proof-item"><div class="proof-item-dot"></div>Materiais prontos para usar hoje</div>
+    <div class="proof-item"><div class="proof-item-dot"></div>Feito para contabilidades</div>
+    <div class="proof-item"><div class="proof-item-dot"></div>Acesso imediato e vitalício</div>
+  </div>
+</div>
+
+<!-- PAIN / SOLUTION -->
+<section class="pain-section">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="section-tag">O diagnóstico</div>
+      <h2 class="section-title">Sua contabilidade está crescendo,<br>mas o comercial ainda opera no improviso?</h2>
+      <p class="section-desc">A maioria dos escritórios de contabilidade tem excelência técnica mas comercial desestruturado. O resultado: crescimento lento, dependência de indicações e falta de previsibilidade.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-card-label">Cenário atual sem estrutura</div>
+        <h3>O que acontece hoje</h3>
+        <ul class="pain-list">
+          <li><span class="icon-x">✕</span>Depende 100% de indicações para crescer</li>
+          <li><span class="icon-x">✕</span>Não tem processo de prospecção ativa</li>
+          <li><span class="icon-x">✕</span>Ninguém sabe o script certo para usar</li>
+          <li><span class="icon-x">✕</span>Não acompanha indicadores comerciais</li>
+          <li><span class="icon-x">✕</span>Não sabe onde o cliente some no funil</li>
+        </ul>
+      </div>
+      <div class="pain-card solution">
+        <div class="pain-card-label">Com o ScaleContab</div>
+        <h3>O que muda na prática</h3>
+        <ul class="pain-list">
+          <li><span class="icon-ok">✓</span>Processo comercial documentado e replicável</li>
+          <li><span class="icon-ok">✓</span>Scripts prontos para WhatsApp, e-mail e ligação</li>
+          <li><span class="icon-ok">✓</span>Cadências de prospecção para SDR e BDR</li>
+          <li><span class="icon-ok">✓</span>Dashboard de indicadores e metas prontos</li>
+          <li><span class="icon-ok">✓</span>Funil e pipeline estruturado no Notion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside-section">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="section-tag">O que você recebe</div>
+      <h2 class="section-title">4 módulos. Mais de 40 materiais.<br>Prontos para implementar.</h2>
+      <p class="section-desc">Cada módulo cobre uma etapa da estrutura comercial. Você não precisa ler do zero — acessa o que precisa, quando precisa.</p>
+    </div>
+    <div class="modules-grid">
+      <div class="mod-card">
+        <div class="mod-card-header">
+          <div class="mod-icon">🏗️</div>
+          <div>
+            <h3>Estrutura Comercial</h3>
+            <div class="mod-sub">Base do processo de vendas</div>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Definição de ICP</span>
+          <span class="tag">Qualificação MQL</span>
+          <span class="tag">Funil Comercial</span>
+          <span class="tag">Jornada do Cliente</span>
+          <span class="tag">Processo Comercial</span>
+        </div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-header">
+          <div class="mod-icon">🎯</div>
+          <div>
+            <h3>Geração de Oportunidades</h3>
+            <div class="mod-sub">Prospecção ativa e inbound</div>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Playbook SDR</span>
+          <span class="tag">Playbook BDR</span>
+          <span class="tag">Scripts de Prospecção</span>
+          <span class="tag">Cadências de E-mail</span>
+          <span class="tag">Pré-vendas</span>
+        </div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-header">
+          <div class="mod-icon">🤝</div>
+          <div>
+            <h3>Conversão Comercial</h3>
+            <div class="mod-sub">Fechar mais contratos</div>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Inside Sales</span>
+          <span class="tag">Closer Senior</span>
+          <span class="tag">Scripts de Follow-up</span>
+          <span class="tag">Gestão de Objeções</span>
+          <span class="tag">Apresentação Comercial</span>
+        </div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-header">
+          <div class="mod-icon">📊</div>
+          <div>
+            <h3>Gestão e Escala</h3>
+            <div class="mod-sub">Crescer com previsibilidade</div>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Dashboard de Indicadores</span>
+          <span class="tag">Metas Comerciais</span>
+          <span class="tag">Pipeline no Notion</span>
+          <span class="tag">Configuração de CRM</span>
+          <span class="tag">Reuniões de Resultado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTION PREVIEW -->
+<section class="preview-section">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="section-tag">Plataforma</div>
+      <h2 class="section-title">Tudo organizado dentro do Notion,<br>do seu jeito</h2>
+      <p class="section-desc">Você duplica o espaço de trabalho para a sua conta e já começa a usar. Simples, organizado e sempre acessível.</p>
+    </div>
+    <div class="preview-box">
+      <div class="preview-topbar">
+        <div class="dot-r"></div>
+        <div class="dot-y"></div>
+        <div class="dot-g"></div>
+        <div class="preview-url">notion.so / ScaleContab</div>
+      </div>
+      <div class="preview-content">
+        <div class="notion-sidebar">
+          <div class="notion-nav">
+            <div class="notion-nav-item active"><span>🏠</span> Início</div>
+            <div class="notion-nav-item"><span>🏗️</span> Estrutura</div>
+            <div class="notion-nav-item"><span>🎯</span> Geração</div>
+            <div class="notion-nav-item"><span>🤝</span> Conversão</div>
+            <div class="notion-nav-item"><span>📊</span> Gestão</div>
+          </div>
+          <div class="notion-main">
+            <div class="notion-heading">ScaleContab</div>
+            <div class="notion-sub">Biblioteca comercial para contabilidades • 40+ materiais</div>
+            <div class="notion-cards">
+              <div class="notion-card">
+                <div class="notion-card-tag">Script pronto</div>
+                <h4>Abordagem no WhatsApp</h4>
+                <p>Mensagem de primeiro contato com prospects frios</p>
+              </div>
+              <div class="notion-card">
+                <div class="notion-card-tag">Playbook</div>
+                <h4>Roteiro de SDR</h4>
+                <p>Processo completo de qualificação de leads</p>
+              </div>
+              <div class="notion-card">
+                <div class="notion-card-tag">Template</div>
+                <h4>Dashboard de Metas</h4>
+                <p>Acompanhe resultado comercial semanal</p>
+              </div>
+              <div class="notion-card">
+                <div class="notion-card-tag">Playbook</div>
+                <h4>Gestão de Objeções</h4>
+                <p>Respostas prontas para os 12 obstáculos mais comuns</p>
+              </div>
+              <div class="notion-card">
+                <div class="notion-card-tag">Script pronto</div>
+                <h4>E-mail de follow-up</h4>
+                <p>Sequência de 5 e-mails para reativar leads</p>
+              </div>
+              <div class="notion-card">
+                <div class="notion-card-tag">Processo</div>
+                <h4>Funil Comercial</h4>
+                <p>Etapas e critérios de avanço no pipeline</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-benefits-strip">
+      <div class="pb-item">
+        <div class="pb-icon">♾️</div>
+        <div>
+          <h4>Acesso vitalício</h4>
+          <p>Consulte os materiais sempre que precisar</p>
+        </div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-icon">⚡</div>
+        <div>
+          <h4>Acesso imediato</h4>
+          <p>Disponível após confirmação da compra</p>
+        </div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-icon">📋</div>
+        <div>
+          <h4>Copie e use</h4>
+          <p>Scripts e templates prontos para aplicar</p>
+        </div>
+      </div>
+      <div class="pb-item">
+        <div class="pb-icon">🔄</div>
+        <div>
+          <h4>Atualizações</h4>
+          <p>Novos materiais adicionados com o tempo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section class="transform-section">
+  <div class="wrap">
+    <div class="transform-box">
+      <div class="section-tag">O resultado</div>
+      <h2 class="section-title" style="color:#fff;">O que muda depois que você implementa?</h2>
+      <p>Sua contabilidade para de operar no improviso e começa a ter um processo comercial real — com clareza sobre quem abordar, como gerar oportunidades, como conduzir o atendimento e quais indicadores acompanhar semana a semana.</p>
+      <a class="cta-primary" href="https://pay.kiwify.com.br/QfDTKFT" target="_blank">
+        Quero estruturar meu comercial
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section">
+  <div class="wrap">
+    <div class="price-card">
+      <div class="price-badge">⚡ Condição especial de lançamento</div>
+      <h2>Acesso completo ao ScaleContab</h2>
+      <div class="price-old">De R$ 269,90</div>
+      <div class="price-main"><sup>R$</sup>98</div>
+      <p class="price-note">Pagamento único • Sem mensalidade • Sem renovação</p>
+      <ul class="price-includes">
+        <li>+40 materiais práticos no Notion</li>
+        <li>Scripts prontos para WhatsApp, e-mail e ligação</li>
+        <li>Playbooks de SDR, BDR e Inside Sales</li>
+        <li>Templates de funil, pipeline e CRM</li>
+        <li>Dashboard de indicadores e metas</li>
+        <li>Acesso vitalício e atualizações inclusas</li>
+      </ul>
+      <a class="cta-primary" href="https://pay.kiwify.com.br/QfDTKFT" target="_blank" style="display:flex;justify-content:center;gap:10px;font-size:18px;padding:20px 40px;">
+        Garantir meu acesso por R$ 98
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div class="guarantee">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Compra segura · Ambiente criptografado · Kiwify
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="section-tag">Dúvidas frequentes</div>
+      <h2 class="section-title">Perguntas antes de acessar</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h3>Isso é um curso?</h3>
+        <p>Não. O ScaleContab é uma biblioteca de implementação — materiais escritos, prontos e práticos. Você não assiste aula; você acessa o material e usa na sua operação.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Preciso ter equipe de vendas?</h3>
+        <p>Não. Serve tanto para quem está começando a montar o comercial quanto para quem já tem SDR e Inside Sales e quer padronizar o processo.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Como recebo o acesso?</h3>
+        <p>Após a confirmação da compra, você recebe o link do Notion por e-mail. É só duplicar para a sua conta e começar a usar.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Por quanto tempo tenho acesso?</h3>
+        <p>Para sempre. O pagamento é único e o acesso não expira. Você também recebe atualizações de graça conforme novos materiais forem adicionados.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Os materiais já estão prontos?</h3>
+        <p>Sim. Você recebe tudo estruturado — scripts, playbooks, templates e processos — prontos para copiar e adaptar à realidade do seu escritório.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Funciona para qualquer tamanho de escritório?</h3>
+        <p>Sim. Tanto para sócios que vendem sozinhos quanto para escritórios que já têm time comercial. O conteúdo cobre desde a base até a escala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  ScaleContab © 2025 · Todos os direitos reservados.
+</footer>
+
+<script>
+  // Countdown — 3 days from first visit (persisted in localStorage)
+  const key = 'scalecontab_end';
+  let end = localStorage.getItem(key);
+  if (!end) {
+    end = Date.now() + 3 * 24 * 60 * 60 * 1000;
+    localStorage.setItem(key, end);
+  }
+  end = parseInt(end);
+
+  function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+  function tick() {
+    const diff = end - Date.now();
+    if (diff <= 0) {
+      document.getElementById('d').textContent = '00';
+      document.getElementById('h').textContent = '00';
+      document.getElementById('m').textContent = '00';
+      document.getElementById('s').textContent = '00';
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000)  / 60000);
+    const secs  = Math.floor((diff % 60000)    / 1000);
+    document.getElementById('d').textContent = pad(days);
+    document.getElementById('h').textContent = pad(hours);
+    document.getElementById('m').textContent = pad(mins);
+    document.getElementById('s').textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
+
+
+
+
+
+
